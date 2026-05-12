@@ -3,6 +3,7 @@ package lk.ijse.onlinefoods.entities.secure;
 import lk.ijse.onlinefoods.entities.Cart;
 import lk.ijse.onlinefoods.enums.Role;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Collection;
@@ -18,19 +19,19 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
-@Entity
+
 @Table(name = "user")
 @AllArgsConstructor
 @NoArgsConstructor
+@Data
+@Entity
 public class User implements UserDetails {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Id
+    private String id;
 
     @Column(unique = true)
     private String email;
