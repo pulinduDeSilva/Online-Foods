@@ -6,9 +6,6 @@ import java.util.Date;
 import java.util.stream.Collectors;
 
 import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
@@ -22,7 +19,6 @@ import jakarta.annotation.PostConstruct;
 
 @Component
 public class JwtUtils {
-    private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
     @Value("${jwt.secret}")
     private String secretKey;
     @Value("${jwt.expiration}")
@@ -31,12 +27,8 @@ public class JwtUtils {
 
     @PostConstruct
     public void init() {
-        try {
             byte[] keyBytes = Base64.getDecoder().decode(secretKey);
             this.key = Keys.hmacShaKeyFor(keyBytes);
-        } catch (IllegalArgumentException ex) {
-            logger.warn("jwt.secret is not valid Base64 — using raw UTF-8 bytes as key. Consider using a Base64-encoded key for stronger security.");
-        }
     }
 
     public String generateToken(String email, Collection<? extends GrantedAuthority> authorities) {

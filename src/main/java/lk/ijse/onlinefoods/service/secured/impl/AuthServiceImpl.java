@@ -9,7 +9,7 @@ import jakarta.transaction.Transactional;
 import lk.ijse.onlinefoods.dao.UserDao;
 import lk.ijse.onlinefoods.dto.secured.AuthResponseDto;
 import lk.ijse.onlinefoods.dto.secured.LoginDTO;
-import lk.ijse.onlinefoods.dto.secured.UserDto;
+import lk.ijse.onlinefoods.dto.secured.SignUpDto;
 import lk.ijse.onlinefoods.entities.secure.User;
 import lk.ijse.onlinefoods.securityConfig.JwtUtils;
 import lk.ijse.onlinefoods.service.secured.AuthService;
@@ -28,15 +28,15 @@ public class AuthServiceImpl implements AuthService{
     private final AuthenticationManager authenticationManager;
 
     @Override
-    public AuthResponseDto signUp(UserDto userDto) {
-        if (userDao.existsByEmail(userDto.getEmail())) {
+    public AuthResponseDto signUp(SignUpDto signUpDto) {
+        if (userDao.existsByEmail(signUpDto.getEmail())) {
             throw new IllegalArgumentException("Email is already in use");
         }
 
-        userDto.setId(IDGenerate.userId());
-        userDto.setPassword(passwordEncoder.encode(userDto.getPassword()));
+        signUpDto.setId(IDGenerate.userId());
+        signUpDto.setPassword(passwordEncoder.encode(signUpDto.getPassword()));
 
-        var savedUser = userDao.save(mapper.toUserEntity(userDto));
+        var savedUser = userDao.save(mapper.toUserEntity(signUpDto));
         var token = jwtUtils.generateToken(savedUser.getEmail(), savedUser.getAuthorities());
 
         return AuthResponseDto.builder()

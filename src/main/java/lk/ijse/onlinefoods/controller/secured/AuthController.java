@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import lk.ijse.onlinefoods.dto.secured.AuthResponseDto;
 import lk.ijse.onlinefoods.dto.secured.LoginDTO;
-import lk.ijse.onlinefoods.dto.secured.UserDto;
+import lk.ijse.onlinefoods.dto.secured.SignUpDto;
 import lk.ijse.onlinefoods.service.secured.AuthService;
 import lombok.RequiredArgsConstructor;
 
@@ -26,8 +26,8 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<AuthResponseDto> signup(@RequestBody UserDto userDto) {
-        return ResponseEntity.ok(authService.signUp(userDto));
+    public ResponseEntity<AuthResponseDto> signup(@RequestBody SignUpDto signUpDto) {
+        return ResponseEntity.ok(authService.signUp(signUpDto));
     }
     
     @PostMapping("/login")
