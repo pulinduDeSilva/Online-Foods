@@ -1,5 +1,6 @@
 package lk.ijse.onlinefoods.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,22 +10,29 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "cart_item")
 @AllArgsConstructor
 @NoArgsConstructor
+@Data
+@Builder
 public class CartItem {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private Integer quantity;
 
-    @ManyToOne
+    @JsonIgnore
+    @ManyToOne(optional = false)
     @JoinColumn(name = "cart_id")
     private Cart cart;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "food_id")
-    private FoodItem foodItem; // Many-to-One with Food Item [cite: 73]
+    private FoodItem foodItem;
 }

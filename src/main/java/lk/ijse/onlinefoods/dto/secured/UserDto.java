@@ -2,7 +2,6 @@ package lk.ijse.onlinefoods.dto.secured;
 
 import java.io.Serializable;
 
-import lk.ijse.onlinefoods.entities.Cart;
 import lk.ijse.onlinefoods.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,10 +12,16 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class UserDto implements Serializable{
+public class UserDto implements Serializable {
     private String id;
     private String email;
-    private String password;
-    private Role role;
-    private Cart cart;
+    private String role;
+
+    public static UserDto of(String id, String email, Role role) {
+        return UserDto.builder()
+                .id(id)
+                .email(email)
+                .role(role.name())
+                .build();
+    }
 }

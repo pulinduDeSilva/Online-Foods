@@ -1,5 +1,8 @@
 package lk.ijse.onlinefoods.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -11,21 +14,30 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lk.ijse.onlinefoods.enums.PaymentStatus;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "payment")
 @AllArgsConstructor
 @NoArgsConstructor
+@Data
+@Builder
 public class Payment {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private Double amount;
 
     @Enumerated(EnumType.STRING)
-    private PaymentStatus status; // PENDING, COMPLETED, FAILED 
+    @Column(nullable = false)
+    private PaymentStatus status;
 
-    @OneToOne
-    @JoinColumn(name = "order_id")
+    @JsonIgnore
+    @OneToOne(optional = false)
+    @JoinColumn(name = "order_id", unique = true)
     private Order order;
 }
