@@ -1,6 +1,6 @@
 package lk.ijse.onlinefoods.service;
 
-import lk.ijse.onlinefoods.entities.Cart;
+import lk.ijse.onlinefoods.entity.Cart;
 
 public interface CartService {
     Cart getCartByUserId(String userId);

@@ -2,7 +2,7 @@ package lk.ijse.onlinefoods.service;
 
 import java.util.List;
 
-import lk.ijse.onlinefoods.entities.Category;
+import lk.ijse.onlinefoods.entity.Category;
 
 public interface CategoryService {
     Category createCategory(String adminId, Category category);

@@ -10,7 +10,7 @@ import jakarta.transaction.Transactional;
 import lk.ijse.onlinefoods.dao.CategoryDao;
 import lk.ijse.onlinefoods.dao.FoodItemDao;
 import lk.ijse.onlinefoods.dao.UserDao;
-import lk.ijse.onlinefoods.entities.FoodItem;
+import lk.ijse.onlinefoods.entity.FoodItem;
 import lk.ijse.onlinefoods.enums.FoodStatus;
 import lk.ijse.onlinefoods.enums.Role;
 import lk.ijse.onlinefoods.exception.ResourceNotFoundException;

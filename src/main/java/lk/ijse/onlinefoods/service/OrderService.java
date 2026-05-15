@@ -2,7 +2,7 @@ package lk.ijse.onlinefoods.service;
 
 import java.util.List;
 
-import lk.ijse.onlinefoods.entities.Order;
+import lk.ijse.onlinefoods.entity.Order;
 import lk.ijse.onlinefoods.enums.OrderStatus;
 
 public interface OrderService {

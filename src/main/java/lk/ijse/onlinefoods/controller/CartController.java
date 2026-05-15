@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import lk.ijse.onlinefoods.dto.CartItemRequest;
 import lk.ijse.onlinefoods.dto.QuantityUpdateRequest;
-import lk.ijse.onlinefoods.entities.Cart;
+import lk.ijse.onlinefoods.entity.Cart;
 import lk.ijse.onlinefoods.service.CartService;
 import lombok.RequiredArgsConstructor;
 

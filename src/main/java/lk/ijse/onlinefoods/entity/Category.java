@@ -1,4 +1,4 @@
-package lk.ijse.onlinefoods.entities;
+package lk.ijse.onlinefoods.entity;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,6 @@
-package lk.ijse.onlinefoods.entities.secure;
+package lk.ijse.onlinefoods.entity.secure;
 
-import lk.ijse.onlinefoods.entities.Cart;
+import lk.ijse.onlinefoods.entity.Cart;
 import lk.ijse.onlinefoods.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Data;

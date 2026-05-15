@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import lk.ijse.onlinefoods.dto.secured.UserDto;
-import lk.ijse.onlinefoods.entities.secure.User;
+import lk.ijse.onlinefoods.entity.secure.User;
 import lk.ijse.onlinefoods.service.UserService;
 import lombok.RequiredArgsConstructor;
 

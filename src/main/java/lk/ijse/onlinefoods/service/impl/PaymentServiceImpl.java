@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import lk.ijse.onlinefoods.dao.OrderDao;
 import lk.ijse.onlinefoods.dao.PaymentDao;
-import lk.ijse.onlinefoods.entities.Payment;
+import lk.ijse.onlinefoods.entity.Payment;
 import lk.ijse.onlinefoods.enums.PaymentStatus;
 import lk.ijse.onlinefoods.exception.ResourceNotFoundException;
 import lk.ijse.onlinefoods.service.PaymentService;

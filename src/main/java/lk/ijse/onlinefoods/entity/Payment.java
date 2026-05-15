@@ -1,6 +1,6 @@
-package lk.ijse.onlinefoods.entities;
+package lk.ijse.onlinefoods.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -10,42 +10,34 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import lk.ijse.onlinefoods.enums.FoodStatus;
+import lk.ijse.onlinefoods.enums.PaymentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "food_item")
+@Table(name = "payment")
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 @Builder
-public class FoodItem {
+public class Payment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
-    private String name;
-
-    private String description;
-
-    @Column(nullable = false)
-    private Double price;
-
-    @Column(nullable = false)
-    private Integer stockQuantity;
+    private Double amount;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private FoodStatus status;
+    private PaymentStatus status;
 
-    @JsonIgnoreProperties("foodItems")
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "category_id")
-    private Category category;
+    @JsonIgnore
+    @OneToOne(optional = false)
+    @JoinColumn(name = "order_id", unique = true)
+    private Order order;
 }

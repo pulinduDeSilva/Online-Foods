@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import lk.ijse.onlinefoods.entities.Payment;
+import lk.ijse.onlinefoods.entity.Payment;
 import lk.ijse.onlinefoods.enums.PaymentStatus;
 import lk.ijse.onlinefoods.service.PaymentService;
 import lombok.RequiredArgsConstructor;

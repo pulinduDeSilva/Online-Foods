@@ -10,7 +10,7 @@ import lk.ijse.onlinefoods.dao.UserDao;
 import lk.ijse.onlinefoods.dto.secured.AuthResponseDto;
 import lk.ijse.onlinefoods.dto.secured.LoginDTO;
 import lk.ijse.onlinefoods.dto.secured.SignUpDto;
-import lk.ijse.onlinefoods.entities.secure.User;
+import lk.ijse.onlinefoods.entity.secure.User;
 import lk.ijse.onlinefoods.securityConfig.JwtUtils;
 import lk.ijse.onlinefoods.service.secured.AuthService;
 import lk.ijse.onlinefoods.util.IDGenerate;

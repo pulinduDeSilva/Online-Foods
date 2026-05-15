@@ -1,4 +1,4 @@
-package lk.ijse.onlinefoods.entities;
+package lk.ijse.onlinefoods.entity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import lk.ijse.onlinefoods.entities.secure.User;
+import lk.ijse.onlinefoods.entity.secure.User;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

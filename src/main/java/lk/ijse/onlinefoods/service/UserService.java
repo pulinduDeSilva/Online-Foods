@@ -2,7 +2,7 @@ package lk.ijse.onlinefoods.service;
 
 import java.util.List;
 
-import lk.ijse.onlinefoods.entities.secure.User;
+import lk.ijse.onlinefoods.entity.secure.User;
 
 public interface UserService {
     User createUser(User user);

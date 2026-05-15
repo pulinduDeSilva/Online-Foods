@@ -2,7 +2,7 @@ package lk.ijse.onlinefoods.dto.secured;
 
 import java.io.Serializable;
 
-import lk.ijse.onlinefoods.entities.Cart;
+import lk.ijse.onlinefoods.entity.Cart;
 import lk.ijse.onlinefoods.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

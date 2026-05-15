@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
 import lk.ijse.onlinefoods.dao.UserDao;
-import lk.ijse.onlinefoods.entities.secure.User;
+import lk.ijse.onlinefoods.entity.secure.User;
 import lk.ijse.onlinefoods.exception.ResourceNotFoundException;
 import lk.ijse.onlinefoods.service.UserService;
 import lombok.RequiredArgsConstructor;

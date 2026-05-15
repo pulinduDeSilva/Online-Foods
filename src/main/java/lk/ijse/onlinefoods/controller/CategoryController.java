@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import lk.ijse.onlinefoods.entities.Category;
+import lk.ijse.onlinefoods.entity.Category;
 import lk.ijse.onlinefoods.securityConfig.CurrentUserProvider;
 import lk.ijse.onlinefoods.service.CategoryService;
 import lombok.RequiredArgsConstructor;

@@ -2,7 +2,7 @@ package lk.ijse.onlinefoods.service;
 
 import java.util.List;
 
-import lk.ijse.onlinefoods.entities.FoodItem;
+import lk.ijse.onlinefoods.entity.FoodItem;
 
 public interface FoodService {
     FoodItem createFood(String adminId, FoodItem foodItem);

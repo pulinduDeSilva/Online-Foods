@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import lk.ijse.onlinefoods.entities.Order;
+import lk.ijse.onlinefoods.entity.Order;
 import lk.ijse.onlinefoods.enums.OrderStatus;
 import lk.ijse.onlinefoods.securityConfig.CurrentUserProvider;
 import lk.ijse.onlinefoods.service.OrderService;

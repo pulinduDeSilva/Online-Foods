@@ -1,8 +1,7 @@
-package lk.ijse.onlinefoods.entities;
+package lk.ijse.onlinefoods.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,25 +15,22 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "order_item")
+@Table(name = "cart_item")
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 @Builder
-public class OrderItem {
+public class CartItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private Integer quantity;
 
-    @Column(nullable = false)
-    private Double unitPrice;
-
     @JsonIgnore
     @ManyToOne(optional = false)
-    @JoinColumn(name = "order_id")
-    private Order order;
+    @JoinColumn(name = "cart_id")
+    private Cart cart;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "food_id")
